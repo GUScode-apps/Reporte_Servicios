@@ -1,0 +1,47 @@
+# Git ignore files
+# Compiled Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python/
+
+# Environments
+.venv/
+venv/
+env/
+.env/
+
+# Editor/IDE files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# FastAPI/Uvicorn specific
+uv.lock
+
+# Database
+*.db
+*.sqlite3
+/data/dB.sqlite3
+
+*.log
+*.tmp
+
+# Custom folders
+conductor/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database temp files
+*.sqlite3-shm
+*.sqlite3-wal
+
+# MemPalace per-project files (issue #185)
+mempalace.yaml
+entities.json

@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- MODULO: interface/index.html -->
+<!-- Página de inicio para la interfaz de la app -->
+
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Reportes de Reparaciones</title>
+        <link rel="stylesheet" href="/static/css/styles.css?v=1.26" />
+    </head>
+    <body>
+        <div class="container">
+            <h1>Reportes de Servicios</h1>
+            <p>Selecciona la opción que desee</p>
+
+            <div class="menu-options">
+                <app-button-blue id="btnNuevoReporte" data-action="nuevo">Nuevo Reporte</app-button-blue>
+                <app-button-blue id="btnConsultarReporte" data-action="consultar-id"
+                    >Consultar N° Reporte</app-button-blue
+                >
+                <app-button-blue id="btnConsultarPlaca" data-action="consultar-placa">Consultar Placa</app-button-blue>
+                <app-button-blue id="btnConsultarCliente" data-action="consultar-cliente"
+                    >Consultar Cliente</app-button-blue
+                >
+                <app-button-blue id="btnListaReportes" data-action="listar">Lista de Reportes</app-button-blue>
+                <app-button-red id="btnCleanDB" data-action="clean-db">Limpiar Base de datos</app-button-red>
+            </div>
+
+            <div id="contentArea">
+                <pre id="apiResponse" style="display: none"></pre>
+            </div>
+        </div>
+
+        <!-- Web Components para botones -->
+        <script type="module" src="/static/components/app-button-blue/app-button-blue.js"></script>
+        <script type="module" src="/static/components/app-button-red/app-button-red.js"></script>
+        <script type="module" src="/static/components/app-button-green/app-button-green.js"></script>
+        <script type="module" src="/static/components/app-button-view-details/app-button-view-details.js"></script>
+        <script type="module" src="/static/components/app-status-badge/app-status-badge.js"></script>
+        <script type="module" src="/static/components/app-button-delete/app-button-delete.js"></script>
+        <script
+            type="module"
+            src="/static/components/app-button-pagination-next/app-button-pagination-next.js"
+        ></script>
+
+        <script type="module" src="/static/js/main.js?v=1.12"></script>
+        <footer>
+            <p>Creador por GUScode | <a href="https://github.com/Gustavo9481" target="_blank">Gustavo Colmenares</a></p>
+            <p>Licencia MIT</p>
+        </footer>
+    </body>
+</html>

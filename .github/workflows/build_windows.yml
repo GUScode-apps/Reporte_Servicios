@@ -1,0 +1,51 @@
+name: Build Windows Executable
+
+permissions:
+  contents: write
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch: # Permite ejecutarlo manualmente desde la pestaña Actions
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python x86
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: 'x86'
+
+      - name: Install dependencies in venv
+        run: |
+          python -m venv venv
+          .\venv\Scripts\python -m pip install --upgrade pip
+          .\venv\Scripts\pip install .
+          .\venv\Scripts\pip install pyinstaller
+
+      - name: Build with PyInstaller
+        run: |
+          .\venv\Scripts\pyinstaller windows_build.spec
+
+      - name: Upload Executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reporte_Servicios_Windows
+          path: dist/Reporte_Servicios.exe
+          if-no-files-found: error
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Reporte_Servicios.exe
+          body: "Ejecutable para Windows generado automáticamente."
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

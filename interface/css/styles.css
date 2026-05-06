@@ -1,0 +1,331 @@
+/* MODULO: interface/css/styles.css */
+/* Estilos globales */
+
+:root {
+    --blue-color: #4361ee;
+    --blue-darker: #3a4bb4;
+    --red-color: #c1121f;
+    --red-darker: #94191a;
+    --green-color: #2a9d8f;
+    --green-darker: #27786d;
+    --grey-color: #6c757d;
+    --white-color: #eeeff0;
+    --black-color: #111213;
+    --background-color: #dddfe1;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0; /* Eliminar margen del body */
+    background-color: var(--background-color);
+    color: var(--grey-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ocupar al menos el 100% del alto de la ventana */
+}
+
+h1 {
+    color: var(--blue-color);
+}
+
+#contentArea {
+    border-top: 1px solid var(--grey-color);
+    padding-top: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#apiResponse {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid var(--grey-color);
+    background-color: var(--green-color);
+    border-radius: 5px;
+    white-space: pre-wrap;
+    text-align: left;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 20px auto;
+    flex-grow: 1; /* Permitir que el contenedor crezca y empuje el footer */
+}
+
+.menu-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+/* --- ESTILOS PARA LA TABLA DE REPORTES --- */
+.reports-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 13px;
+}
+.reports-table th,
+.reports-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+.reports-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: #333;
+}
+.reports-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+.reports-table td app-button-blue,
+.reports-table td app-button-red,
+.reports-table td app-button-green {
+    margin-right: 5px;
+}
+
+/* --- ESTILOS PARA VISTA DE DETALLES --- */
+.report-detail-view {
+    text-align: left;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+}
+.report-detail-view h2 {
+    text-align: center;
+    border-bottom: 2px solid #3a56d4;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.report-detail-view h3 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+.details-table {
+    width: 100%;
+    margin-bottom: 20px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.details-table th,
+.details-table td {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+.details-table th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    width: 30%;
+}
+.details-table.checklist-table td {
+    width: 50%;
+    text-align: left; /* Alineado a la izquierda */
+    font-weight: 500;
+}
+
+p.details-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 10px;
+    border-radius: 5px;
+    white-space: pre-wrap; /* Respeta saltos de línea y espacios */
+    line-height: 1.5;
+}
+
+/* --- ESTILOS PARA FORMULARIOS --- */
+.report-form {
+    text-align: left;
+}
+.form-section {
+    background: #fdfdfd;
+    border: 1px solid #eaeaea;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+.form-section h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+.report-form input[type="text"],
+.report-form input[type="number"],
+.report-form select,
+.report-form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.report-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* --- ESTILOS PARA FORMULARIOS DE CONSULTA --- */
+.form-container {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-container input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 300px;
+    box-sizing: border-box;
+}
+
+.checklist-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+.checklist-form-grid label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+.dynamic-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.dynamic-item input:first-child {
+    max-width: 80px;
+}
+
+.form-actions {
+    text-align: right;
+}
+.form-actions app-button-blue,
+.form-actions app-button-red,
+.form-actions app-button-green {
+    min-width: 140px;
+}
+
+/* --- ESTILOS PARA EL CHECKLIST EN VISTA DE DETALLES --- */
+.details-table.checklist-table .check-true {
+    background-color: #f8d7da; /* Rojo claro para indicar alerta/problema */
+    color: #721c24;
+}
+
+/* --- ESTILOS PARA BOTONES DE ACCIÓN EN DETALLES --- */
+
+/* --- ESTILO PARA FORZAR ANCHO COMPLETO EN TEXTAREA --- */
+.form-full-width-item {
+    margin-left: -20px;
+    margin-right: -20px;
+}
+
+.form-full-width-item textarea {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+}
+
+/* --- ESTILOS PARA PAGINACIÓN --- */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px; /* Más espacio de separación con la tabla */
+}
+
+.pagination-info {
+    font-size: 0.8em; /* Texto más pequeño */
+    color: var(--grey-color);
+}
+
+.pagination-button {
+    font-size: 0.8em;
+    padding: 5px 12px;
+    min-width: 30px;
+    background-color: var(--blue-color, var(--blue-color));
+    color: var(--white-color, white);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagination-button:hover {
+    background-color: #3a56d4; /* A slightly darker blue */
+}
+
+.pagination-button:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* --- ESTILOS PARA EL FOOTER --- */
+footer {
+    margin-top: 20px; /* Reducir el margen superior del footer */
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 13px; /* Reducir la fuente medio punto (de 14px a 13px) */
+    border-top: 1px solid #eee;
+    background-color: #f5f5f5;
+}
+
+footer a {
+    color: var(--blue-color, #4361ee);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Asegurar que los inputs en dynamic-item no aplasten el botón */
+.dynamic-item input {
+    flex-grow: 1; /* Permitir que los inputs crezcan */
+    flex-shrink: 1; /* Permitir que los inputs se encojan si es necesario */
+}
+
+/* Evitar que el botón de eliminar se comprima */
+.dynamic-item app-button-delete {
+    flex-shrink: 0; /* No permitir que el botón se encoja */
+}
